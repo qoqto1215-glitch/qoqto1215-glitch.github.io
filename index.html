@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이윤종 · 2026 Smart Factory Portfolio (AX · DX Coordinator)</title>
+  <meta name="description" content="제조 현장(MES)과 AI(AX)·플랫폼(DX)을 연결하는 이윤종의 2026 마인크래프트 복셀 스마트팩토리 포트폴리오" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    .fade-up { animation: fadeUp 0.25s ease-out; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .voxel-box {
+      border-width: 2px;
+      box-shadow: 0 4px 0 0 rgba(15, 23, 42, 0.12);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .dark .voxel-box {
+      box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.45);
+    }
+    .voxel-btn {
+      border-width: 2px;
+      box-shadow: 0 3px 0 0 rgba(15, 23, 42, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .dark .voxel-btn {
+      box-shadow: 0 3px 0 0 rgba(0, 0, 0, 0.5);
+    }
+    .voxel-btn:hover {
+      transform: translateY(-2px);
+    }
+    .voxel-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 rgba(15, 23, 42, 0.14);
+    }
+    .voxel-card:hover {
+      transform: translateY(-3px);
+    }
+    @keyframes bobVoxel {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-4px); }
+    }
+    .pin-bob {
+      animation: bobVoxel 2.8s ease-in-out infinite;
+    }
+    .pin-bob:hover {
+      animation: none;
+      transform: translate(-50%, -58%) scale(1.06);
+      z-index: 30;
+    }
+    .pin-active {
+      animation: none;
+      transform: translate(-50%, -58%) scale(1.08);
+      z-index: 25;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Voxel Header -->
+  <header class="sticky top-0 z-30 border-b-2 border-slate-200 dark:border-slate-800 bg-white/92 dark:bg-slate-950/92 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-lg bg-sky-600 text-white border-2 border-slate-900/15 dark:border-sky-400/40 flex items-center justify-center font-mono text-xs font-extrabold shadow-xs">
+          MC
+        </div>
+        <div class="leading-tight">
+          <div id="hdr-name" class="text-sm font-extrabold tracking-tight">이윤종 · 2026 SMART FACTORY</div>
+          <div id="hdr-role" class="text-xs text-slate-500 dark:text-slate-400 font-mono">AX · DX COORDINATOR | MES</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a id="hdr-github" href="https://github.com/qoqto1215-glitch" target="_blank" rel="noopener noreferrer"
+          class="no-print hidden sm:inline-block voxel-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700">
+          GitHub ↗
+        </a>
+        <button onclick="toggleTheme()"
+          class="no-print voxel-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700">
+          <span id="theme-label">다크 모드</span>
+        </button>
+        <button onclick="window.print()"
+          class="no-print voxel-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white border-sky-700">
+          PDF 저장
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-10">
+
+    <!-- Hero -->
+    <section class="text-center max-w-2xl mx-auto space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-xs font-mono font-bold">
+        <span class="h-2.5 w-2.5 rounded-xs bg-emerald-500"></span>
+        <span>WORLD: 2026-AX-DX · qoqto1215-glitch</span>
+      </div>
+      <h1 id="hero-headline" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+        블록처럼 단단하게 조립한<br/>
+        <span class="text-sky-600 dark:text-sky-400">나의 2026 스마트팩토리</span>
+      </h1>
+      <p id="hero-summary" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        섬 위의 <strong class="text-slate-900 dark:text-slate-100">3개 건물 핀</strong>이나 아래 <strong class="text-slate-900 dark:text-slate-100">핫바 슬롯(1~3)</strong>을 눌러 2026년 수행 과제를 탐험해 보세요!
+      </p>
+    </section>
+
+    <!-- CENTERPIECE: Minecraft Voxel Floating Smart Factory Island -->
+    <section class="space-y-4">
+      <div class="relative rounded-2xl overflow-hidden voxel-box border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div class="relative w-full aspect-[16/9]">
+          <img
+            src="./voxel-smart-factory.jpg"
+            alt="Minecraft Voxel Smart Factory Island"
+            class="w-full h-full object-cover block select-none"
+          />
+          <div id="pins-layer" class="absolute inset-0 z-10"></div>
+        </div>
+      </div>
+
+      <!-- 3-Slot Minecraft Hotbar Zone Switcher -->
+      <div class="max-w-3xl mx-auto">
+        <div id="hotbar" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-2 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- Active Building Spotlight -->
+    <section id="zone-spotlight" class="rounded-2xl bg-white dark:bg-slate-900 voxel-box border-slate-200 dark:border-slate-800 p-6 sm:p-8 fade-up"></section>
+
+    <!-- Full 2026 Quest Log (All 18 Projects) -->
+    <section id="quest-log" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">2026 QUEST LOG</div>
+          <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">전체 프로젝트 한눈에 보기</h2>
+        </div>
+        <div id="log-filters" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div id="log-list" class="rounded-2xl bg-white dark:bg-slate-900 voxel-box border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800 overflow-hidden"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div>© 2026 Lee, YoonJong · Smart Factory Career Portfolio</div>
+      <div class="font-mono">Data Source: projects-2026.yaml</div>
+    </footer>
+
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="detail-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs" onclick="closeModal()"></div>
+    <div class="relative w-full max-w-xl max-h-[86vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border-2 border-sky-500 shadow-2xl p-6 sm:p-7 fade-up">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      profile: {
+        name: "이윤종 (Lee, YoonJong)",
+        role: "AX · DX Coordinator | Manufacturing IT (MES)",
+        github: "https://github.com/qoqto1215-glitch"
+      },
+      zones: [
+        {
+          id: "mes-shop-floor", slot: "1", emoji: "⚙️", label: "MES 현장 & 공정 통합",
+          short_desc: "공정 설계 · 설비/RADS 통합 · 현장 도구 및 안정화", pin_x: 40, pin_y: 23,
+          projects: [
+            { name: "UnpackAdmin — 완제품 재작업 도구", one_liner: "포장 완료 제품을 안전하게 분해·재작업(RADS)으로 넘기는 현장 도구 직접 개발", status: "현장 사용 중", group: "직접 구축·개발", contribution: "UnpackAdmin 직접 개발, 품의 결재 완료 및 현장 사용자 지원", highlights: ["완제품 식별자 기반 Move MAMA → Unpacking → RADS Disassembly 표준 흐름 구현", "현장 작업자 대상 고객라벨 처리 순서 안내 및 예외 이슈 직접 대응"], verified: "2026-08 결재 완료 후 현장 배포 및 실사용 지원 중", tags: ["Node-RED", "MES iService", "Unpacking", "RADS"] },
+            { name: "MES Concept Studio", one_liner: "복잡한 라인별 MES Concept·Routing·API 시퀀스를 구조화해 검토하는 도구", status: "구축 · 팀 리뷰", group: "직접 구축·개발", contribution: "도구 구축·기술 검토 진행 및 팀 리뷰 실시", highlights: ["Optical Bonding 등 실제 신규 라인 MES Concept 업무에 연결해 검토", "팀 리뷰를 통한 서비스 공유 및 설계 커뮤니케이션 효율화"], verified: "2026-11 팀 리뷰 및 서비스 공유 완료", tags: ["MES Concept", "Workcenter", "Routing", "API"] },
+            { name: "RADS 연계 & 생산라인 롤아웃", one_liner: "재작업·분해(RADS) 프로세스를 MES와 연계해 주요 라인에 단계적 확산", status: "부분 롤아웃", group: "통합·롤아웃", contribution: "RADS–MES 연계, 재작업/분해 예외 분석 및 라인 검증 지원", highlights: ["UWB·HUD·SMT 등 주요 라인의 단계별 Go-live 및 BOM/MOPS 예외 케이스 검토", "재투입 제품 Assembly 처리와 기존 미들웨어 로직 차이 분석"], verified: "생산라인별 완료·진행·예정 단계가 구분된 롤아웃 체계로 점진적 확산 중", tags: ["RADS", "MES iService", "MAMA/WIP", "Routing"] },
+            { name: "VictorRED 검사 공정 전환", one_liner: "기존 검사 공정 앱을 Node-RED 기반 VictorRED로 마이그레이션", status: "라인 도입 완료", group: "통합·롤아웃", contribution: "ICT/Cell/Robot 검사 라인 전환 및 리소스 안정화 참여", highlights: ["주요 검사 라인의 VictorRED 전환 및 ADAM·MES 연계 검증", "접속 끊김·성능 이슈 분석 후 Kubernetes CPU·메모리 증설 검토"], verified: "대상 검사 라인 도입 완료 및 후속 안정화 모니터링 수행", tags: ["Node-RED", "VictorRED", "ADAM", "Kubernetes"] },
+            { name: "AUTO6 레이저 마커 MES 통합", one_liner: "레이저 마커에서 직접 Serial 생성·Order 전환·Check In/Out 처리", status: "현장 테스트 통과", group: "통합·롤아웃", contribution: "레이저 마커–MES 통합 설정·디버깅 및 현장 검증 참여", highlights: ["입력 Serial 누락 및 자동 Order 전환 오류를 설정 수정·재검증으로 해결", "현장 테스트 환경에서 Check In/Out 정상 처리 검증"], verified: "2026-09 현장 테스트 및 Check In/Out 정상 동작 확인", tags: ["MES", "Laser Marker", "Serial", "Check-In/Out"] },
+            { name: "신규 라인 MES Concept & 인터페이스 명세", one_liner: "UWB·HUD05·DS05·AALC 라인의 REST API 흐름과 공정 연계 규칙 설계", status: "명세 완료 · 검토", group: "통합·롤아웃", contribution: "신규·수동 라인 MES Concept 정의 및 iService 스펙 문서화", highlights: ["UWB ScanStation Step-by-step 메시지 흐름 및 BOM 강제 갱신 Spec v1.1 공유", "HUD05·DS05 API Step 정리 및 AALC 단일 FERT BOM 운영 방향 합의"], verified: "주요 라인 MES Concept 리뷰 완료 및 인터페이스 문서 공유", tags: ["MES Concept", "REST iService", "OpenAPI", "BOM"] },
+            { name: "DTP 표준 전환 & Packing 파일럿", one_liner: "Legacy DTP의 SWIN 전환 파일럿 및 인라인 패킹 표준화 검토", status: "파일럿 · 검토 중", group: "검토·로드맵", contribution: "UWB 파일럿 변경관리 및 인라인 패킹 적합성 검토 참여", highlights: ["DTP 전환 UWB 파일럿 킥오프 및 변경관리 협의(생산 SW 변경으로 일정 조율 중)", "Packing Microservice 인라인 패킹·Pre-Print 기능 갭 분석"], verified: "주간 파일럿 리뷰를 통해 라인 적용 요건 도출", tags: ["SWIN", "iService DTP", "Packing", "Change Mgmt"] },
+            { name: "MES iService 에러 메시지 한글화", one_liner: "어려운 영문 시스템 에러를 현장 작업자가 바로 이해할 한국어로 정비", status: "진행 중", group: "운영·트러블슈팅", contribution: "공정 오류 유형 목록화, 한글 안내 초안 작성 및 생산·IE 의견 수렴", highlights: ["빈출 공정 오류 유형 분류 및 현장 친화적 한국어 메시지 초안 구성", "생산·IE 유관 부서 협조 요청 및 표기 기준 조율"], verified: "현업 협조 체계 수립 및 단계적 한글화 정비 진행", tags: ["iService", "Operator UX", "Localization"] },
+            { name: "SMD Backflush · 생산라인 현장 지원", one_liner: "Backflush 지연 분석, WIP/ID 복구, RMS Testplan 등 현장 밀착 트러블슈팅", status: "운영 개선 · 지원", group: "운영·트러블슈팅", contribution: "Backflush·분해 후 자재 정합성 분석 및 현장 데이터 복구 지원", highlights: ["SMD 라인별 Dispatch 앱 분리·리소스 확대 사례 정리 및 MOPS 가이드 공유", "Press-fit ID Change 샘플 검증, RMS Testplan Category 변경 절차 안내"], verified: "팀 협업 Dispatch 처리 시간 개선(300초→100초) 및 글로벌 에스컬레이션 협업", tags: ["Backflush", "Dispatch", "WIP", "ID Change"] }
+          ]
+        },
+        {
+          id: "ax-control-tower", slot: "2", emoji: "🗼", label: "AX 자동화 & 제조 AI",
+          short_desc: "Databricks 제조 AI · 문서화 자동화 · SAP BOM RPA", pin_x: 65, pin_y: 18,
+          projects: [
+            { name: "Databricks 다운타임·품질 AI 분석", one_liner: "MES 데이터로 다운타임·측정 편향(Bias)·드리프트 위험을 매일 자동 리포팅", status: "구현 · 리포트 공유", group: "직접 구축·개발", contribution: "다운타임·측정값 편향/드리프트 분석 로직 및 일일 이메일 리포트 개발", highlights: ["Downtime 분석 및 Measurement Bias·Drift·FAIL 위험 2대 Use Case 구성", "Silver 계층 데이터 처리, 스케줄 분석 및 일일 리포트 발송 로직 구현"], verified: "측정값 편향·FAIL 일일 리포트 팀 공유 확인(운영 Job 예외 지속 관리 중)", tags: ["Databricks", "Python", "LightGBM", "Drift"] },
+            { name: "MES Interface Spec AI 자동화", one_liner: "자연어 요구사항에서 OpenAPI 정합 Spec 초안을 자동 생성·Confluence 연동", status: "로컬 워크플로 구현", group: "직접 구축·개발", contribution: "MES Interface Spec 문서화 자동화 워크플로 구성·검토", highlights: ["OpenAPI Path/Schema 검증, spec.json 템플릿 생성 및 Dry-run/승인 게이트 설계", "UWB·DS05 등 실제 라인 MES Spec 문서 작성에 적용·검토"], verified: "로컬 Python 엔진 및 Confluence 문서 매핑 아키텍처 구성 확인", tags: ["Python", "OpenAPI", "JSON Schema", "Confluence"] },
+            { name: "eBOM vs mBOM 자동 비교 RPA", one_liner: "설계 BOM과 제조 BOM 차이를 UiPath로 자동 대조해 설변 누락 방지", status: "Track 1 배포", group: "직접 구축·개발", contribution: "UiPath 비교 로직 직접 개발 및 SCM 현업 검증 진행", highlights: ["Track 1(품번 입력 → BOM 비교 결과 자동 생성) 배포 및 SCM 대조 검증", "Track 2(SAP 생산계획 품번 자동 수집·이메일 알림) 확장 진행 중"], verified: "Track 1 배포 완료 및 현업 검증 프로세스 착수", tags: ["UiPath", "SAP", "BOM", "RPA"] },
+            { name: "AX 확장 로드맵 (Spec 웹앱 · PLC AI)", one_liner: "팀 공용 Spec Studio 웹앱 설계 및 PLC 데이터 결합 산업 AI 비교 검증 계획", status: "설계 · 검증 계획", group: "검토·로드맵", contribution: "Docker 웹앱 아키텍처 설계 및 PLC 데이터 결합 검증 방향 수립", highlights: ["이미지·메모에서 Concept JSON과 Spec을 생성하는 승인형 웹 UI 구조 설계", "동일 KPI 기준의 Databricks vs 산업 AI 솔루션 비교 검증 프레임워크 기획"], verified: "인프라 준비 상태 검토 및 차기 단계 검증 로드맵 문서화", tags: ["Docker", "Vision LLM", "PLC Data", "Roadmap"] }
+          ]
+        },
+        {
+          id: "dx-platform-hub", slot: "3", emoji: "💎", label: "DX 플랫폼 & 모니터링",
+          short_desc: "Kubernetes 보안 · 실시간 관측성 · 생산 KPI 리포트", pin_x: 36, pin_y: 53,
+          projects: [
+            { name: "Node-RED Gatekeeper (Keycloak)", one_liner: "제조 웹앱의 인증·접근 경계를 Kubernetes OIDC 게이트웨이로 직접 구축", status: "직접 구축", group: "직접 구축·개발", contribution: "Keycloak/OIDC 연계 Kubernetes 게이트웨이 직접 구축 및 운영 경험", highlights: ["NGINX Ingress·Service·Deployment·ConfigMap 및 Readiness/Liveness Probe 구성", "롤링 업데이트 운영 이슈 분석 경험 확보"], verified: "서비스 아키텍처 구성 및 Kubernetes 배포 설정 구축 완료", tags: ["Kubernetes", "Keycloak", "OIDC", "Node-RED"] },
+            { name: "Grafana 오류 로그 모니터링", one_liner: "Kubernetes·Node-RED 오류 이벤트를 유형별로 시각화해 이상 조기 인지", status: "구현 · 개선 중", group: "직접 구축·개발", contribution: "오류 로그 분석 대시보드 공유·개선 및 장애 에스컬레이션", highlights: ["시스템 에러 로그 분석 대시보드 공유 및 테스트 서비스 오류 티켓 문의", "Prometheus·Helm·Grafana 표준 알림 체계 스터디 병행"], verified: "오류 로그 분석 대시보드 및 리포트 팀 공유 확인", tags: ["Grafana", "Loki", "Kubernetes", "Observability"] },
+            { name: "Pulse 다운타임 · MES OFF 알림", one_liner: "생산라인 MES OFF 및 비가동 상태를 감지해 빠르게 공유하는 알림 도구", status: "부분 적용", group: "직접 구축·개발", contribution: "Node-RED 기반 MES OFF 알림·다운타임 현황 모니터링 개발", highlights: ["PulseAlert(MES OFF Notification) 서비스 구조 구성", "다운타임 사유 분류 및 작업자 보정 UI 요구사항 리뷰 참여"], verified: "PulseAlert 서비스 구조 및 운영 등록 기록 확인", tags: ["Pulse", "Node-RED", "MES OFF", "Downtime"] },
+            { name: "Operation Report V2 (Power BI)", one_liner: "라인별 생산 KPI·FPY·장애 분류를 한눈에 보는 Power BI 리포트 활용 지원", status: "배포 · 활용 지원", group: "통합·롤아웃", contribution: "Power BI 운영 리포트 요구사항 정리 및 FPY·다운타임 지표 확장 지원", highlights: ["생산라인·사용자 그룹별 활용 범위 검토 및 액세스 운영 지원", "FPY·다운타임 추가 요청에 Databricks 데이터 연계 방안 제시"], verified: "Operation Report V2 배포·공유 및 현업 활용 지원 중", tags: ["Power BI", "MES KPI", "FPY", "Reporting"] },
+            { name: "Node-RED 업그레이드 & 리소스 운영", one_liner: "Kubernetes 상 주요 제조 Node-RED 앱 업그레이드 및 CPU/메모리 경보 대응", status: "운영 수행", group: "운영·트러블슈팅", contribution: "MES Admin/ExtAPI 업그레이드 직접 수행 및 리소스 이슈 분석", highlights: ["주요 운영 Node-RED 앱 업그레이드 실행 및 Pod 교체 영향도 공유", "성능 경보 기반 용량 추적 및 팀 차원 리소스 확장 지원"], verified: "정기 업그레이드 실행 및 리소스 성능 관리 수행", tags: ["Node-RED", "Kubernetes Pod", "Resource Sizing"] }
+          ]
+        }
+      ]
+    };
+
+    let data = FALLBACK_DATA;
+    let activeZoneIdx = 1;
+    let logFilter = "전체";
+
+    async function loadYaml() {
+      try {
+        const res = await fetch('./projects-2026.yaml');
+        if (res.ok && window.jsyaml) {
+          const parsed = window.jsyaml.load(await res.text());
+          if (parsed && parsed.zones && parsed.zones.length) {
+            data = parsed;
+          }
+        }
+      } catch (e) {}
+      renderAll();
+    }
+
+    function getStatusStyle(status) {
+      if (status.includes('사용') || status.includes('완료') || status.includes('배포') || status.includes('통과') || status.includes('운영')) {
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800';
+      }
+      if (status.includes('구축') || status.includes('구현') || status.includes('부분') || status.includes('진행')) {
+        return 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800';
+      }
+      return 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+    }
+
+    function selectZone(idx) {
+      activeZoneIdx = idx;
+      renderPins();
+      renderHotbar();
+      renderSpotlight();
+    }
+
+    function renderPins() {
+      document.getElementById('pins-layer').innerHTML = data.zones.map((z, idx) => {
+        const isSelected = idx === activeZoneIdx;
+        return `
+          <button onclick="selectZone(${idx})"
+            style="left: ${z.pin_x}%; top: ${z.pin_y}%; animation-delay: ${idx * 0.55}s;"
+            class="absolute flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg border-2 shadow-lg cursor-pointer transition ${
+              isSelected
+                ? 'pin-active bg-sky-600 text-white border-white dark:border-sky-300'
+                : 'pin-bob bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-700 hover:border-sky-500'
+            }">
+            <span class="text-xs font-mono font-extrabold opacity-80">[${z.slot}]</span>
+            <span class="text-sm leading-none">${z.emoji}</span>
+            <span class="text-xs font-extrabold whitespace-nowrap">${z.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHotbar() {
+      document.getElementById('hotbar').innerHTML = data.zones.map((z, idx) => {
+        const isSelected = idx === activeZoneIdx;
+        return `
+          <button onclick="selectZone(${idx})"
+            class="voxel-btn text-left rounded-xl p-3 flex items-center gap-3 ${
+              isSelected
+                ? 'bg-sky-600 text-white border-sky-700'
+                : 'bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-800'
+            }">
+            <div class="relative h-10 w-10 rounded-lg flex items-center justify-center text-lg shrink-0 ${
+              isSelected ? 'bg-white/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'
+            }">
+              <span>${z.emoji}</span>
+              <span class="absolute -top-1.5 -left-1.5 text-[11px] font-mono font-bold px-1 rounded bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-600 leading-tight">${z.slot}</span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold truncate">${z.label}</div>
+              <div class="text-xs opacity-80 truncate">${z.projects.length} Quests</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSpotlight() {
+      const z = data.zones[activeZoneIdx];
+      document.getElementById('zone-spotlight').innerHTML = `
+        <div class="space-y-6 fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="h-12 w-12 rounded-xl bg-slate-50 dark:bg-slate-950 border-2 border-slate-200 dark:border-slate-800 flex items-center justify-center text-2xl">
+                ${z.emoji}
+              </div>
+              <div>
+                <div class="text-xs font-mono font-extrabold text-sky-600 dark:text-sky-400">SLOT 0${z.slot} · ${z.projects.length} PROJECTS</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${z.label}</h2>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${z.short_desc}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${z.projects.map((p, pIdx) => `
+              <article onclick="openModal(${activeZoneIdx}, ${pIdx})"
+                class="voxel-box voxel-card cursor-pointer group rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 hover:border-sky-500 p-5 flex flex-col justify-between gap-3.5">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">${p.group}</span>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${getStatusStyle(p.status)}">${p.status}</span>
+                  </div>
+                  <h3 class="text-base font-extrabold leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">${p.name}</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.one_liner}</p>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+                  <div class="flex flex-wrap gap-1">
+                    ${p.tags.slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">${t}</span>`).join('')}
+                  </div>
+                  <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400 whitespace-nowrap">열기 →</span>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLog() {
+      const groups = ["전체", "직접 구축·개발", "통합·롤아웃", "운영·트러블슈팅", "검토·로드맵"];
+      document.getElementById('log-filters').innerHTML = groups.map(g => `
+        <button onclick="setLogFilter('${g}')"
+          class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition border-2 ${
+            logFilter === g
+              ? 'bg-sky-600 text-white border-sky-600'
+              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-sky-400'
+          }">
+          ${g}
+        </button>
+      `).join('');
+
+      const rows = [];
+      data.zones.forEach((z, zIdx) => {
+        z.projects.forEach((p, pIdx) => {
+          if (logFilter === "전체" || p.group === logFilter) rows.push({ z, zIdx, p, pIdx });
+        });
+      });
+
+      document.getElementById('log-list').innerHTML = rows.map(({ z, zIdx, p, pIdx }) => `
+        <button onclick="openModal(${zIdx}, ${pIdx})"
+          class="w-full text-left px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-base shrink-0">${z.emoji}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold truncate">${p.name}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${p.one_liner}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 pl-7 sm:pl-0">
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${getStatusStyle(p.status)}">${p.status}</span>
+            <span class="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">→</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function setLogFilter(g) {
+      logFilter = g;
+      renderLog();
+    }
+
+    function openModal(zIdx, pIdx) {
+      const z = data.zones[zIdx];
+      const p = z.projects[pIdx];
+      document.getElementById('modal-content').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <span class="px-2 py-0.5 rounded-md font-bold bg-sky-600 text-white">${z.emoji} ${z.label}</span>
+                <span class="px-2 py-0.5 rounded-md font-bold border ${getStatusStyle(p.status)}">${p.status}</span>
+              </div>
+              <h2 class="text-xl font-extrabold leading-snug">${p.name}</h2>
+            </div>
+            <button onclick="closeModal()" class="voxel-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 shrink-0">닫기</button>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.one_liner}</p>
+
+          <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/40 border-2 border-sky-300 dark:border-sky-800 space-y-1">
+            <div class="text-xs font-mono font-extrabold text-sky-700 dark:text-sky-300">MY ROLE · 나의 기여</div>
+            <p class="text-sm font-medium">${p.contribution}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border-2 border-slate-200 dark:border-slate-800 space-y-1.5 text-sm">
+            <div class="text-xs font-mono font-extrabold text-slate-500 dark:text-slate-400">KEY WORK · 주요 수행 내용</div>
+            <ul class="list-disc pl-4 space-y-1 leading-relaxed">
+              ${p.highlights.map(h => `<li>${h}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-200 dark:border-emerald-800 space-y-1 text-sm">
+            <div class="text-xs font-mono font-extrabold text-emerald-700 dark:text-emerald-300">VERIFIED · 진행 현황</div>
+            <p>${p.verified}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+            ${p.tags.map(t => `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">#${t}</span>`).join('')}
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-label').textContent = document.documentElement.classList.contains('dark') ? '라이트 모드' : '다크 모드';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+      if (['1', '2', '3'].includes(e.key) && document.getElementById('detail-modal').classList.contains('hidden')) {
+        selectZone(parseInt(e.key, 10) - 1);
+      }
+    });
+
+    function renderAll() {
+      renderPins();
+      renderHotbar();
+      renderSpotlight();
+      renderLog();
+    }
+
+    loadYaml();
+  </script>
+</body>
+</html>

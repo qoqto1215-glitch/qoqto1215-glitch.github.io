@@ -1,0 +1,235 @@
+# 2026 Smart Factory Career Portfolio — Public-Safe Source Data
+# Owner: Lee, YoonJong (qoqto1215-glitch)
+# Edit this file on GitHub to automatically update https://qoqto1215-glitch.github.io
+
+profile:
+  name: "이윤종 (Lee, YoonJong)"
+  role: "AX · DX Coordinator | Manufacturing IT (MES)"
+  period: "2026.01 — 2026.12"
+  headline: "블록처럼 단단하게 조립한 나의 2026 스마트팩토리"
+  summary: "제조 현장(MES)의 흐름을 이해하고, AI·RPA(AX)와 플랫폼·관측성(DX)으로 연결하는 AX·DX 코디네이터 이윤종의 2026년 프로젝트 아카이브입니다."
+  github: "https://github.com/qoqto1215-glitch"
+  github_username: "qoqto1215-glitch"
+
+zones:
+  - id: "mes-shop-floor"
+    slot: "1"
+    emoji: "⚙️"
+    label: "MES 현장 & 공정 통합"
+    short_desc: "공정 설계 · 설비/RADS 통합 · 현장 도구 및 안정화"
+    pin_x: 40
+    pin_y: 23
+    projects:
+      - name: "UnpackAdmin — 완제품 재작업 도구"
+        one_liner: "포장 완료 제품을 안전하게 분해·재작업(RADS)으로 넘기는 현장 도구 직접 개발"
+        status: "현장 사용 중"
+        group: "직접 구축·개발"
+        contribution: "UnpackAdmin 직접 개발, 품의 결재 완료 및 현장 사용자 지원"
+        highlights:
+          - "완제품 식별자 기반 Move MAMA → Unpacking → RADS Disassembly 표준 흐름 구현"
+          - "현장 작업자 대상 고객라벨 처리 순서 안내 및 예외 이슈 직접 대응"
+        verified: "2026-08 결재 완료 후 현장 배포 및 실사용 지원 중"
+        tags: ["Node-RED", "MES iService", "Unpacking", "RADS"]
+
+      - name: "MES Concept Studio"
+        one_liner: "복잡한 라인별 MES Concept·Routing·API 시퀀스를 구조화해 검토하는 도구"
+        status: "구축 · 팀 리뷰"
+        group: "직접 구축·개발"
+        contribution: "도구 구축·기술 검토 진행 및 팀 리뷰 실시"
+        highlights:
+          - "Optical Bonding 등 실제 신규 라인 MES Concept 업무에 연결해 검토"
+          - "팀 리뷰를 통한 서비스 공유 및 설계 커뮤니케이션 효율화"
+        verified: "2026-11 팀 리뷰 및 서비스 공유 완료"
+        tags: ["MES Concept", "Workcenter", "Routing", "API"]
+
+      - name: "RADS 연계 & 생산라인 롤아웃"
+        one_liner: "재작업·분해(RADS) 프로세스를 MES와 연계해 주요 라인에 단계적 확산"
+        status: "부분 롤아웃"
+        group: "통합·롤아웃"
+        contribution: "RADS–MES 연계, 재작업/분해 예외 분석 및 라인 검증 지원"
+        highlights:
+          - "UWB·HUD·SMT 등 주요 라인의 단계별 Go-live 및 BOM/MOPS 예외 케이스 검토"
+          - "재투입 제품 Assembly 처리와 기존 미들웨어 로직 차이 분석"
+        verified: "생산라인별 완료·진행·예정 단계가 구분된 롤아웃 체계로 점진적 확산 중"
+        tags: ["RADS", "MES iService", "MAMA/WIP", "Routing"]
+
+      - name: "VictorRED 검사 공정 전환"
+        one_liner: "기존 검사 공정 앱을 Node-RED 기반 VictorRED로 마이그레이션"
+        status: "라인 도입 완료"
+        group: "통합·롤아웃"
+        contribution: "ICT/Cell/Robot 검사 라인 전환 및 리소스 안정화 참여"
+        highlights:
+          - "주요 검사 라인의 VictorRED 전환 및 ADAM·MES 연계 검증"
+          - "접속 끊김·성능 이슈 분석 후 Kubernetes CPU·메모리 증설 검토"
+        verified: "대상 검사 라인 도입 완료 및 후속 안정화 모니터링 수행"
+        tags: ["Node-RED", "VictorRED", "ADAM", "Kubernetes"]
+
+      - name: "AUTO6 레이저 마커 MES 통합"
+        one_liner: "레이저 마커에서 직접 Serial 생성·Order 전환·Check In/Out 처리"
+        status: "현장 테스트 통과"
+        group: "통합·롤아웃"
+        contribution: "레이저 마커–MES 통합 설정·디버깅 및 현장 검증 참여"
+        highlights:
+          - "입력 Serial 누락 및 자동 Order 전환 오류를 설정 수정·재검증으로 해결"
+          - "현장 테스트 환경에서 Check In/Out 정상 처리 검증"
+        verified: "2026-09 현장 테스트 및 Check In/Out 정상 동작 확인"
+        tags: ["MES", "Laser Marker", "Serial", "Check-In/Out"]
+
+      - name: "신규 라인 MES Concept & 인터페이스 명세"
+        one_liner: "UWB·HUD05·DS05·AALC 라인의 REST API 흐름과 공정 연계 규칙 설계"
+        status: "명세 완료 · 검토"
+        group: "통합·롤아웃"
+        contribution: "신규·수동 라인 MES Concept 정의 및 iService 스펙 문서화"
+        highlights:
+          - "UWB ScanStation Step-by-step 메시지 흐름 및 BOM 강제 갱신 Spec v1.1 공유"
+          - "HUD05·DS05 API Step 정리 및 AALC 단일 FERT BOM 운영 방향 합의"
+        verified: "주요 라인 MES Concept 리뷰 완료 및 인터페이스 문서 공유"
+        tags: ["MES Concept", "REST iService", "OpenAPI", "BOM"]
+
+      - name: "DTP 표준 전환 & Packing 파일럿"
+        one_liner: "Legacy DTP의 SWIN 전환 파일럿 및 인라인 패킹 표준화 검토"
+        status: "파일럿 · 검토 중"
+        group: "검토·로드맵"
+        contribution: "UWB 파일럿 변경관리 및 인라인 패킹 적합성 검토 참여"
+        highlights:
+          - "DTP 전환 UWB 파일럿 킥오프 및 변경관리 협의(생산 SW 변경으로 일정 조율 중)"
+          - "Packing Microservice 인라인 패킹·Pre-Print 기능 갭 분석"
+        verified: "주간 파일럿 리뷰를 통해 라인 적용 요건 도출"
+        tags: ["SWIN", "iService DTP", "Packing", "Change Mgmt"]
+
+      - name: "MES iService 에러 메시지 한글화"
+        one_liner: "어려운 영문 시스템 에러를 현장 작업자가 바로 이해할 한국어로 정비"
+        status: "진행 중"
+        group: "운영·트러블슈팅"
+        contribution: "공정 오류 유형 목록화, 한글 안내 초안 작성 및 생산·IE 의견 수렴"
+        highlights:
+          - "빈출 공정 오류 유형 분류 및 현장 친화적 한국어 메시지 초안 구성"
+          - "생산·IE 유관 부서 협조 요청 및 표기 기준 조율"
+        verified: "현업 협조 체계 수립 및 단계적 한글화 정비 진행"
+        tags: ["iService", "Operator UX", "Localization"]
+
+      - name: "SMD Backflush · 생산라인 현장 지원"
+        one_liner: "Backflush 지연 분석, WIP/ID 복구, RMS Testplan 등 현장 밀착 트러블슈팅"
+        status: "운영 개선 · 지원"
+        group: "운영·트러블슈팅"
+        contribution: "Backflush·분해 후 자재 정합성 분석 및 현장 데이터 복구 지원"
+        highlights:
+          - "SMD 라인별 Dispatch 앱 분리·리소스 확대 사례 정리 및 MOPS 가이드 공유"
+          - "Press-fit ID Change 샘플 검증, RMS Testplan Category 변경 절차 안내"
+        verified: "팀 협업 Dispatch 처리 시간 개선(300초→100초) 및 글로벌 에스컬레이션 협업"
+        tags: ["Backflush", "Dispatch", "WIP", "ID Change"]
+
+  - id: "ax-control-tower"
+    slot: "2"
+    emoji: "🗼"
+    label: "AX 자동화 & 제조 AI"
+    short_desc: "Databricks 제조 AI · 문서화 자동화 · SAP BOM RPA"
+    pin_x: 65
+    pin_y: 18
+    projects:
+      - name: "Databricks 다운타임·품질 AI 분석"
+        one_liner: "MES 데이터로 다운타임·측정 편향(Bias)·드리프트 위험을 매일 자동 리포팅"
+        status: "구현 · 리포트 공유"
+        group: "직접 구축·개발"
+        contribution: "다운타임·측정값 편향/드리프트 분석 로직 및 일일 이메일 리포트 개발"
+        highlights:
+          - "Downtime 분석 및 Measurement Bias·Drift·FAIL 위험 2대 Use Case 구성"
+          - "Silver 계층 데이터 처리, 스케줄 분석 및 일일 리포트 발송 로직 구현"
+        verified: "측정값 편향·FAIL 일일 리포트 팀 공유 확인(운영 Job 예외 지속 관리 중)"
+        tags: ["Databricks", "Python", "LightGBM", "Drift"]
+
+      - name: "MES Interface Spec AI 자동화"
+        one_liner: "자연어 요구사항에서 OpenAPI 정합 Spec 초안을 자동 생성·Confluence 연동"
+        status: "로컬 워크플로 구현"
+        group: "직접 구축·개발"
+        contribution: "MES Interface Spec 문서화 자동화 워크플로 구성·검토"
+        highlights:
+          - "OpenAPI Path/Schema 검증, spec.json 템플릿 생성 및 Dry-run/승인 게이트 설계"
+          - "UWB·DS05 등 실제 라인 MES Spec 문서 작성에 적용·검토"
+        verified: "로컬 Python 엔진 및 Confluence 문서 매핑 아키텍처 구성 확인"
+        tags: ["Python", "OpenAPI", "JSON Schema", "Confluence"]
+
+      - name: "eBOM vs mBOM 자동 비교 RPA"
+        one_liner: "설계 BOM과 제조 BOM 차이를 UiPath로 자동 대조해 설변 누락 방지"
+        status: "Track 1 배포"
+        group: "직접 구축·개발"
+        contribution: "UiPath 비교 로직 직접 개발 및 SCM 현업 검증 진행"
+        highlights:
+          - "Track 1(품번 입력 → BOM 비교 결과 자동 생성) 배포 및 SCM 대조 검증"
+          - "Track 2(SAP 생산계획 품번 자동 수집·이메일 알림) 확장 진행 중"
+        verified: "Track 1 배포 완료 및 현업 검증 프로세스 착수"
+        tags: ["UiPath", "SAP", "BOM", "RPA"]
+
+      - name: "AX 확장 로드맵 (Spec 웹앱 · PLC AI)"
+        one_liner: "팀 공용 Spec Studio 웹앱 설계 및 PLC 데이터 결합 산업 AI 비교 검증 계획"
+        status: "설계 · 검증 계획"
+        group: "검토·로드맵"
+        contribution: "Docker 웹앱 아키텍처 설계 및 PLC 데이터 결합 검증 방향 수립"
+        highlights:
+          - "이미지·메모에서 Concept JSON과 Spec을 생성하는 승인형 웹 UI 구조 설계"
+          - "동일 KPI 기준의 Databricks vs 산업 AI 솔루션 비교 검증 프레임워크 기획"
+        verified: "인프라 준비 상태 검토 및 차기 단계 검증 로드맵 문서화"
+        tags: ["Docker", "Vision LLM", "PLC Data", "Roadmap"]
+
+  - id: "dx-platform-hub"
+    slot: "3"
+    emoji: "💎"
+    label: "DX 플랫폼 & 모니터링"
+    short_desc: "Kubernetes 보안 · 실시간 관측성 · 생산 KPI 리포트"
+    pin_x: 36
+    pin_y: 53
+    projects:
+      - name: "Node-RED Gatekeeper (Keycloak)"
+        one_liner: "제조 웹앱의 인증·접근 경계를 Kubernetes OIDC 게이트웨이로 직접 구축"
+        status: "직접 구축"
+        group: "직접 구축·개발"
+        contribution: "Keycloak/OIDC 연계 Kubernetes 게이트웨이 직접 구축 및 운영 경험"
+        highlights:
+          - "NGINX Ingress·Service·Deployment·ConfigMap 및 Readiness/Liveness Probe 구성"
+          - "롤링 업데이트 운영 이슈 분석 경험 확보"
+        verified: "서비스 아키텍처 구성 및 Kubernetes 배포 설정 구축 완료"
+        tags: ["Kubernetes", "Keycloak", "OIDC", "Node-RED"]
+
+      - name: "Grafana 오류 로그 모니터링"
+        one_liner: "Kubernetes·Node-RED 오류 이벤트를 유형별로 시각화해 이상 조기 인지"
+        status: "구현 · 개선 중"
+        group: "직접 구축·개발"
+        contribution: "오류 로그 분석 대시보드 공유·개선 및 장애 에스컬레이션"
+        highlights:
+          - "시스템 에러 로그 분석 대시보드 공유 및 테스트 서비스 오류 티켓 문의"
+          - "Prometheus·Helm·Grafana 표준 알림 체계 스터디 병행"
+        verified: "오류 로그 분석 대시보드 및 리포트 팀 공유 확인"
+        tags: ["Grafana", "Loki", "Kubernetes", "Observability"]
+
+      - name: "Pulse 다운타임 · MES OFF 알림"
+        one_liner: "생산라인 MES OFF 및 비가동 상태를 감지해 빠르게 공유하는 알림 도구"
+        status: "부분 적용"
+        group: "직접 구축·개발"
+        contribution: "Node-RED 기반 MES OFF 알림·다운타임 현황 모니터링 개발"
+        highlights:
+          - "PulseAlert(MES OFF Notification) 서비스 구조 구성"
+          - "다운타임 사유 분류 및 작업자 보정 UI 요구사항 리뷰 참여"
+        verified: "PulseAlert 서비스 구조 및 운영 등록 기록 확인"
+        tags: ["Pulse", "Node-RED", "MES OFF", "Downtime"]
+
+      - name: "Operation Report V2 (Power BI)"
+        one_liner: "라인별 생산 KPI·FPY·장애 분류를 한눈에 보는 Power BI 리포트 활용 지원"
+        status: "배포 · 활용 지원"
+        group: "통합·롤아웃"
+        contribution: "Power BI 운영 리포트 요구사항 정리 및 FPY·다운타임 지표 확장 지원"
+        highlights:
+          - "생산라인·사용자 그룹별 활용 범위 검토 및 액세스 운영 지원"
+          - "FPY·다운타임 추가 요청에 Databricks 데이터 연계 방안 제시"
+        verified: "Operation Report V2 배포·공유 및 현업 활용 지원 중"
+        tags: ["Power BI", "MES KPI", "FPY", "Reporting"]
+
+      - name: "Node-RED 업그레이드 & 리소스 운영"
+        one_liner: "Kubernetes 상 주요 제조 Node-RED 앱 업그레이드 및 CPU/메모리 경보 대응"
+        status: "운영 수행"
+        group: "운영·트러블슈팅"
+        contribution: "MES Admin/ExtAPI 업그레이드 직접 수행 및 리소스 이슈 분석"
+        highlights:
+          - "주요 운영 Node-RED 앱 업그레이드 실행 및 Pod 교체 영향도 공유"
+          - "성능 경보 기반 용량 추적 및 팀 차원 리소스 확장 지원"
+        verified: "정기 업그레이드 실행 및 리소스 성능 관리 수행"
+        tags: ["Node-RED", "Kubernetes Pod", "Resource Sizing"]
